@@ -16,6 +16,7 @@ Dataset 1: IMDb Top 1000 Movies
 •	Formato: CSV (IMDb_Top_1000.csv)
 •	Origen: Kaggle (descargado previamente)
 •	Descripción: Contiene información de las 1000 películas mejor valoradas en IMDb según la comunidad, incluyendo metadatos relevantes para análisis de rendimiento, recepción y características del contenido.
+
 ![image](https://github.com/user-attachments/assets/39dec0ab-f9c0-486a-9a21-7cbc0363053b)
 
 Dataset 2: Votaciones de Usuarios (Base de Datos SQLite)
@@ -24,12 +25,16 @@ Dataset 2: Votaciones de Usuarios (Base de Datos SQLite)
 •	Tabla principal: votaciones
 •	Descripción: Este dataset fue generado con fines académicos y representa las calificaciones que distintos usuarios dieron a una selección de películas presentes en el dataset de IMDb.
 Estructura de la tabla:
+
 ![image](https://github.com/user-attachments/assets/4ccf3056-29fb-4a85-adc1-a8956a5c263d)
+
 El propósito de combinar ambos conjuntos de datos fue analizar de manera más profunda cómo se relacionan las valoraciones obtenidas en IMDb con las calificaciones asignadas por usuarios locales en la base de datos creada. Esta integración permitió identificar qué películas gozan de una mejor recepción tanto a nivel global como en un contexto más personalizado, evaluar posibles correlaciones entre métricas clave como los ingresos generados (Revenue), la calificación promedio (Rating) y las puntuaciones otorgadas por los usuarios. Además, se exploró qué géneros cinematográficos o directores tienden a concentrar las mejores evaluaciones, lo que ofrece información valiosa para comprender preferencias comunes y tendencias dentro del cine de alta valoración.
 4.##	Descripción de los pasos realizados
 El desarrollo del proyecto comenzó con la selección de Google Colab como plataforma colaborativa, aprovechando su compatibilidad con Python, Pandas, SQLite y bibliotecas de visualización como Matplotlib y Seaborn. Inicialmente, se importaron las librerías necesarias para el tratamiento de datos, conexión con la base de datos, análisis estadístico y creación de gráficas.
 Posteriormente, se cargó el primer dataset (IMDb_Top_1000.csv) utilizando pandas.read_csv, lo cual permitió inspeccionar su estructura y realizar una limpieza básica de datos. Se identificaron valores nulos en columnas como Revenue (Millions) y Metascore, los cuales fueron tratados mediante eliminación o imputación según el análisis. También se normalizaron campos como Genre, que contenían múltiples géneros separados por comas, para permitir una clasificación más precisa.
+
 ![image](https://github.com/user-attachments/assets/ef291a59-1d6c-4e71-bcd6-3c0eb3a56cfd)
+
 En paralelo, se generó una base de datos en formato SQLite llamada votaciones.db, la cual contiene una tabla con votaciones de usuarios locales. Esta tabla fue cargada desde un archivo .sql o directamente creada con código Python mediante sqlite3. Usando consultas SQL y pandas.read_sql_query, se extrajo la información necesaria para cruzarla con el dataset principal, emparejando las películas por título (movie_title vs. Title).
 ![image](https://github.com/user-attachments/assets/a6084bd8-4b2d-41bf-806a-6b29d91c2549)
 El análisis de datos incluyó operaciones de agrupamiento (groupby) para calcular promedios de calificaciones por película, género y director. Se calcularon estadísticas descriptivas como medias, medianas y desviaciones estándar para los campos Rating, Revenue (Millions) y calificacion (de la base de datos). Además, se crearon nuevas columnas para facilitar el análisis, como Decada (a partir del año de estreno) y Genero_Principal, extrayendo solo el primer género listado por película.
@@ -37,6 +42,7 @@ Para la visualización de datos, se emplearon las bibliotecas Matplotlib y Seabo
 Descripción de las visualizaciones generadas
 Durante el análisis, se generaron varias visualizaciones que permitieron interpretar de forma gráfica los patrones encontrados en los datos:
 •	Top 10 películas según calificación de usuarios: Se utilizó un gráfico de barras horizontales (barh) para mostrar las 10 películas mejor valoradas por los usuarios locales registrados en la base de datos. El promedio de calificación por título fue calculado mediante un groupby, y las barras se ordenaron en forma descendente para facilitar la lectura visual.
+
 ![image](https://github.com/user-attachments/assets/f8eaa85d-3a16-4afd-91d4-f14deb2aed69)
 ![image](https://github.com/user-attachments/assets/7ee6fc9b-b518-44fc-8907-887b5b077ecd)
 •	Relación entre calificaciones de usuarios y ratings de IMDb: Se creó un diagrama de dispersión utilizando seaborn.scatterplot, el cual permite observar si existe alguna correlación entre la calificación local de los usuarios y el rating global de IMDb. Los datos fueron coloreados según el identificador de usuario (usuario_id) para visualizar patrones entre distintas personas.
@@ -45,6 +51,7 @@ Durante el análisis, se generaron varias visualizaciones que permitieron interp
 •	Distribución de películas por género principal: Para visualizar la popularidad de los géneros, se extrajo el primer género listado de cada película usando str.split() y se contó su frecuencia con value_counts(). Luego, se construyó un gráfico de barras verticales con los 10 géneros más comunes, lo que permitió observar cuáles son los más representados dentro del top 1000 de IMDb.
 ![image](https://github.com/user-attachments/assets/9966f428-cf98-4cac-85c6-8841e3e19a57)
 ![image](https://github.com/user-attachments/assets/14ca5062-917e-480a-9a6c-98942317c587)
+
 5.##	Conclusiones
 Este proyecto permitió ver cómo, usando herramientas gratuitas como Pandas, SQLite, Matplotlib y Google Colab, se puede crear una aplicación de inteligencia artificial que analiza datos de forma práctica y en equipo. Al juntar información de un archivo CSV con otra que estaba en una base de datos, logramos hacer un análisis más completo sobre películas, incluyendo las opiniones reales de algunos usuarios.
 Pudimos ver que, en algunos casos, las calificaciones que dan los usuarios coinciden con las que aparecen en IMDb, pero en otros no, lo que demuestra que cada persona o grupo puede tener gustos diferentes. También descubrimos que los géneros más comunes entre las películas más valoradas son el drama y la acción, y que algunos directores suelen hacer películas que reciben buenas calificaciones.
@@ -53,8 +60,13 @@ Este proyecto mostró que con las herramientas adecuadas se puede trabajar con d
 
 
 6.	Bibliografía
+
 •	Pandas: https://pandas.pydata.org/
+
 •	SQLite: https://www.sqlite.org/
+
 •	Matplotlib: https://matplotlib.org/
+
 •	Google Colab: https://colab.research.google.com/
+
 
