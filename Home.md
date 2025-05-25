@@ -37,6 +37,7 @@ Posteriormente, se cargó el primer dataset (IMDb_Top_1000.csv) utilizando panda
 
 En paralelo, se generó una base de datos en formato SQLite llamada votaciones.db, la cual contiene una tabla con votaciones de usuarios locales. Esta tabla fue cargada desde un archivo .sql o directamente creada con código Python mediante sqlite3. Usando consultas SQL y pandas.read_sql_query, se extrajo la información necesaria para cruzarla con el dataset principal, emparejando las películas por título (movie_title vs. Title).
 ![image](https://github.com/user-attachments/assets/a6084bd8-4b2d-41bf-806a-6b29d91c2549)
+
 El análisis de datos incluyó operaciones de agrupamiento (groupby) para calcular promedios de calificaciones por película, género y director. Se calcularon estadísticas descriptivas como medias, medianas y desviaciones estándar para los campos Rating, Revenue (Millions) y calificacion (de la base de datos). Además, se crearon nuevas columnas para facilitar el análisis, como Decada (a partir del año de estreno) y Genero_Principal, extrayendo solo el primer género listado por película.
 Para la visualización de datos, se emplearon las bibliotecas Matplotlib y Seaborn, que permitieron representar gráficamente los hallazgos. Se generaron gráficos de barras para mostrar las películas mejor valoradas por los usuarios locales, histogramas para analizar la distribución de la duración de las películas, diagramas de caja (boxplots) para comparar ingresos según el género, y gráficos de dispersión que muestran la relación entre la calificación de IMDb y el Metascore de la crítica especializada. También se creó un gráfico de correlación tipo heatmap que revela la relación entre variables numéricas como Votes, Rating, Revenue y Metascore.
 Descripción de las visualizaciones generadas
@@ -45,14 +46,16 @@ Durante el análisis, se generaron varias visualizaciones que permitieron interp
 
 ![image](https://github.com/user-attachments/assets/f8eaa85d-3a16-4afd-91d4-f14deb2aed69)
 ![image](https://github.com/user-attachments/assets/7ee6fc9b-b518-44fc-8907-887b5b077ecd)
+
 •	Relación entre calificaciones de usuarios y ratings de IMDb: Se creó un diagrama de dispersión utilizando seaborn.scatterplot, el cual permite observar si existe alguna correlación entre la calificación local de los usuarios y el rating global de IMDb. Los datos fueron coloreados según el identificador de usuario (usuario_id) para visualizar patrones entre distintas personas.
 ![image](https://github.com/user-attachments/assets/288cd786-0088-472c-85f3-4d2d1eedbb69)
 ![image](https://github.com/user-attachments/assets/dd4f0df4-65a4-4959-b918-59beb26cd7db)
+
 •	Distribución de películas por género principal: Para visualizar la popularidad de los géneros, se extrajo el primer género listado de cada película usando str.split() y se contó su frecuencia con value_counts(). Luego, se construyó un gráfico de barras verticales con los 10 géneros más comunes, lo que permitió observar cuáles son los más representados dentro del top 1000 de IMDb.
 ![image](https://github.com/user-attachments/assets/9966f428-cf98-4cac-85c6-8841e3e19a57)
 ![image](https://github.com/user-attachments/assets/14ca5062-917e-480a-9a6c-98942317c587)
 
-5.##	Conclusiones
+5.## Conclusiones
 Este proyecto permitió ver cómo, usando herramientas gratuitas como Pandas, SQLite, Matplotlib y Google Colab, se puede crear una aplicación de inteligencia artificial que analiza datos de forma práctica y en equipo. Al juntar información de un archivo CSV con otra que estaba en una base de datos, logramos hacer un análisis más completo sobre películas, incluyendo las opiniones reales de algunos usuarios.
 Pudimos ver que, en algunos casos, las calificaciones que dan los usuarios coinciden con las que aparecen en IMDb, pero en otros no, lo que demuestra que cada persona o grupo puede tener gustos diferentes. También descubrimos que los géneros más comunes entre las películas más valoradas son el drama y la acción, y que algunos directores suelen hacer películas que reciben buenas calificaciones.
 Este proyecto mostró que con las herramientas adecuadas se puede trabajar con datos de diferentes fuentes, analizarlos y presentarlos de manera clara con gráficos. Además, abre la posibilidad de seguir mejorando, por ejemplo, creando un sistema que recomiende películas o haciendo una página web para que otros puedan ver y usar este análisis.
