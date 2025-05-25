@@ -1,5 +1,7 @@
-Proyecto de Inteligencia Artificial: Análisis de Películas y Votaciones con Software Libre
+# Proyecto de Inteligencia Artificial: Análisis de Películas y Votaciones con Software Libre
+
 1.## Introducción
+
 El presente proyecto tiene como objetivo aplicar técnicas de análisis de datos e inteligencia artificial utilizando exclusivamente herramientas y librerías de software libre. Se trabajó en la plataforma Google Colab para desarrollar un entorno colaborativo y basado en la nube.
 El análisis se basa en dos conjuntos de datos: uno obtenido desde un archivo CSV con información de películas (IMDb Top 1000) y otro desde una base de datos SQLite que simula votaciones de usuarios. A través del uso de Pandas, Matplotlib, y SQLite, se integraron, analizaron y visualizaron los datos con el propósito de extraer conclusiones útiles que podrían utilizarse para recomendar películas o detectar tendencias de preferencia.
 2.##  Marco teórico 
