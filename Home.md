@@ -16,17 +16,19 @@ Google Colab es una plataforma gratuita basada en la nube que permite escribir y
 
 ## 3. Descripción de los Datasets Usados
 Dataset 1: IMDb Top 1000 Movies
-•	Formato: CSV (IMDb_Top_1000.csv)
-•	Origen: Kaggle (descargado previamente)
-•	Descripción: Contiene información de las 1000 películas mejor valoradas en IMDb según la comunidad, incluyendo metadatos relevantes para análisis de rendimiento, recepción y características del contenido.
+
+* Formato: CSV (IMDb_Top_1000.csv)
+* Origen: Kaggle (descargado previamente)
+* Descripción: Contiene información de las 1000 películas mejor valoradas en IMDb según la comunidad, incluyendo metadatos relevantes para análisis de rendimiento, recepción y características del contenido.
 
 ![image](https://github.com/user-attachments/assets/39dec0ab-f9c0-486a-9a21-7cbc0363053b)
 
 Dataset 2: Votaciones de Usuarios (Base de Datos SQLite)
-•	Formato: .db (SQLite)
-•	Archivo: votaciones.db
-•	Tabla principal: votaciones
-•	Descripción: Este dataset fue generado con fines académicos y representa las calificaciones que distintos usuarios dieron a una selección de películas presentes en el dataset de IMDb.
+
+* Formato: .db (SQLite)
+* Archivo: votaciones.db
+* Tabla principal: votaciones
+* Descripción: Este dataset fue generado con fines académicos y representa las calificaciones que distintos usuarios dieron a una selección de películas presentes en el dataset de IMDb.
 Estructura de la tabla:
 
 ![image](https://github.com/user-attachments/assets/4ccf3056-29fb-4a85-adc1-a8956a5c263d)
